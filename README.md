@@ -1,6 +1,6 @@
 # Rize Rehberi: Denizden zirveye Rize
 
-- **Canlı site:** - https://yavuzslmclk.github.io/rize-rehberi/
+- **Canlı site:**  https://yavuzslmclk.github.io/rize-rehberi/
 - **GitHub deposu:** https://github.com/yavuzslmclk/rize-rehberi
 
 CEN303 Web Mobil Programlama, final projesi. Hazırlayan: Yavuz Selim Çolak, 231401033
