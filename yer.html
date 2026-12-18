@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yer ayrıntısı | Rize Rehberi</title>
+  <meta name="description" content="Rize’de bir yer: anlatımı, ulaşımı, yapılacaklar, anlık hava, haritadaki konumu ve yakınındakiler.">
+  <meta name="theme-color" content="#00303e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita-verisi.js" defer></script>
+  <script src="js/harita.js" defer></script>
+  <script src="js/hava.js" defer></script>
+  <script src="js/yer.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32">Rize Rehberi</a>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Harita</a></li>
+          <li><a href="yerler.html" aria-current="page">Yerler</a></li>
+          <li><a href="plan.html">Planım <span class="sayi" data-plan-sayisi hidden>0</span></a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="dolu" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik" class="sayfa">
+    <p class="geri"><a href="yerler.html">Bütün yerler</a></p>
+    <div class="durum" id="yer-durumu" role="status" hidden></div>
+
+    <article id="yer-icerigi" hidden>
+      <header class="yer-basi">
+        <h1 id="yer-adi">Yer</h1>
+        <p class="yer-kunyesi"><span id="yer-kunyesi"></span> <span class="az-bilinen" id="yer-az-bilinen" hidden>Az bilinen</span></p>
+        <p class="yer-giris" id="yer-ozeti"></p>
+      </header>
+
+      <div class="yer-gorselleri" id="yer-gorselleri">
+        <img id="yer-resmi" src="img/logo.svg" alt="" width="800" height="500">
+        <div class="yer-haritasi">
+          <canvas id="yer-harita" role="img" aria-label="Yerin Rize kabartma haritasındaki konumu"></canvas>
+          <p class="yer-rakimi" id="yer-rakimi"></p>
+        </div>
+      </div>
+      <p class="kucuk yer-resim-kaynagi" id="yer-resim-kaynagi"></p>
+
+      <div class="yer-duzeni">
+        <div class="yer-metni">
+          <section aria-labelledby="b-anlatim">
+            <h2 id="b-anlatim">Neresi burası?</h2>
+            <div class="paragraflar" id="yer-anlatimi"></div>
+          </section>
+          <section aria-labelledby="b-yap">
+            <h2 id="b-yap">Ne yapılır?</h2>
+            <ul class="yapilacaklar" id="yer-yapilacaklar"></ul>
+          </section>
+          <section aria-labelledby="b-ulasim">
+            <h2 id="b-ulasim">Nasıl gidilir?</h2>
+            <p id="yer-ulasimi"></p>
+          </section>
+          <section class="ipucu" aria-labelledby="b-ipucu">
+            <h2 id="b-ipucu">Gitmeden bil</h2>
+            <p id="yer-ipucu"></p>
+          </section>
+          <p class="kucuk" id="yer-kaynaklari"></p>
+        </div>
+
+        <aside class="yer-yani" aria-label="Kısa bilgiler">
+          <div class="yer-hava-kutusu">
+            <h2>Şu an orada</h2>
+            <p class="yer-havasi" id="yer-havasi" aria-live="polite"></p>
+          </div>
+          <dl class="kunye" id="yer-bilgileri"></dl>
+          <div class="kart-dugmeler" id="yer-dugmeleri"></div>
+        </aside>
+      </div>
+
+      <nav class="komsular" id="yer-komsulari" aria-label="Yüksekliğe göre önceki ve sonraki yer"></nav>
+
+      <section aria-labelledby="b-yakin">
+        <h2 id="b-yakin" class="yakin-baslik">Yakınındakiler</h2>
+        <div class="yer-izgarasi" id="yer-yakinlari"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="alt">
+    <div class="alt-ic">
+      <p>Rize Rehberi, RTEÜ Bilgisayar Mühendisliği CEN303 Web Mobil Programlama dersi için hazırlanmış bir öğrenci projesidir.</p>
+      <p><a href="kaynaklar.html">Kaynaklar ve fotoğraf lisansları</a></p>
+    </div>
+  </footer>
+</body>
+</html>

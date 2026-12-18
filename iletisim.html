@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İletişim | Rize Rehberi</title>
+  <meta name="description" content="Eksik bir yer ya da yanlış bir bilgi mi var? Yaz, rehberi düzeltelim.">
+  <meta name="theme-color" content="#00303e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/iletisim.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32">Rize Rehberi</a>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Harita</a></li>
+          <li><a href="yerler.html">Yerler</a></li>
+          <li><a href="plan.html">Planım <span class="sayi" data-plan-sayisi hidden>0</span></a></li>
+          <li><a href="iletisim.html" aria-current="page">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="dolu" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik" class="sayfa iletisim-duzeni">
+    <section>
+      <header class="sayfa-basi">
+        <h1>Bize yaz</h1>
+        <p>Eksik bir yer, yanlış bir yükseklik ya da paylaşmak istediğin bir rota varsa buradan yaz.</p>
+      </header>
+
+      <form class="iletisim-formu" id="iletisim-formu" action="#" method="post">
+        <div class="alan">
+          <label for="ad">Adın</label>
+          <input type="text" id="ad" name="ad" required minlength="2" maxlength="60" autocomplete="name" aria-describedby="ad-hata">
+          <p class="hata" id="ad-hata"></p>
+        </div>
+        <div class="alan">
+          <label for="eposta">E-posta adresin</label>
+          <input type="email" id="eposta" name="eposta" required maxlength="120" autocomplete="email" aria-describedby="eposta-hata">
+          <p class="hata" id="eposta-hata"></p>
+        </div>
+        <div class="alan">
+          <label for="konu">Konu</label>
+          <select id="konu" name="konu" required aria-describedby="konu-hata">
+            <option value="">Seç</option>
+            <option>Yeni yer önerisi</option>
+            <option>Bilgi düzeltme</option>
+            <option>Rota paylaşımı</option>
+            <option>Diğer</option>
+          </select>
+          <p class="hata" id="konu-hata"></p>
+        </div>
+        <div class="alan">
+          <label for="mesaj">Mesajın</label>
+          <textarea id="mesaj" name="mesaj" rows="6" required minlength="10" maxlength="500" aria-describedby="mesaj-hata mesaj-sayaci"></textarea>
+          <p class="yardim" id="mesaj-sayaci">0 / 500</p>
+          <p class="hata" id="mesaj-hata"></p>
+        </div>
+        <button class="dugme dugme-ana" type="submit">Mesajı gönder</button>
+        <p class="yardim">Bu bir ders projesi ve sunucusu yok: gönderdiğin mesaj yalnızca bu tarayıcıda saklanır.</p>
+      </form>
+      <div class="basari" id="basari" role="status" tabindex="-1" hidden></div>
+    </section>
+
+    <section class="gonderilenler" aria-labelledby="baslik-gonderilen">
+      <h2 id="baslik-gonderilen">Gönderdiklerin</h2>
+      <p class="yardim" id="gonderilen-bos">Henüz mesaj yok.</p>
+      <ul id="gonderilen-listesi"></ul>
+      <button class="dugme dugme-ikincil" type="button" id="mesajlari-sil" hidden>Mesajları sil</button>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt-ic">
+      <p>Rize Rehberi, RTEÜ Bilgisayar Mühendisliği CEN303 Web Mobil Programlama dersi için hazırlanmış bir öğrenci projesidir.</p>
+      <p><a href="kaynaklar.html">Kaynaklar ve fotoğraf lisansları</a></p>
+    </div>
+  </footer>
+</body>
+</html>

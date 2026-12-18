@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planım | Rize Rehberi</title>
+  <meta name="description" content="Seçtiğin yerlerden kendi Rize gezini oluştur, haritada gör, not al ve yazdır.">
+  <meta name="theme-color" content="#00303e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita-verisi.js" defer></script>
+  <script src="js/harita.js" defer></script>
+  <script src="js/plan.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32">Rize Rehberi</a>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Harita</a></li>
+          <li><a href="yerler.html">Yerler</a></li>
+          <li><a href="plan.html" aria-current="page">Planım <span class="sayi" data-plan-sayisi hidden>0</span></a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="dolu" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik" class="sayfa">
+    <header class="sayfa-basi">
+      <h1>Planım</h1>
+      <p>Eklediğin yerler bu tarayıcıda saklanır. Alçaktan yükseğe sıralanır, çünkü yol da öyle gider.</p>
+    </header>
+
+    <div class="durum" id="plan-durumu" role="status" hidden></div>
+
+    <section class="bos-plan" id="bos-plan" hidden>
+      <h2>Planın henüz boş</h2>
+      <p>Yerler sayfasında ya da haritada “Planıma ekle” düğmesine bas, seçtiklerin burada toplansın.</p>
+      <a class="dugme dugme-ana" href="yerler.html">Yerlere bak</a>
+    </section>
+
+    <div class="plan-duzeni" id="plan-duzeni" hidden>
+      <section aria-label="Seçtiğin yerler">
+        <p class="plan-ozeti" id="plan-ozeti"></p>
+        <ol class="plan-listesi" id="plan-listesi"></ol>
+        <p class="plan-uyarisi" id="plan-uyarisi" hidden></p>
+        <div class="alan">
+          <label for="plan-notu">Notların</label>
+          <textarea id="plan-notu" rows="4" maxlength="600" placeholder="Konaklama, araç, yanına alacakların…"></textarea>
+          <p class="yardim" id="not-durumu" aria-live="polite">Yazdıkça kaydedilir.</p>
+        </div>
+        <div class="kart-dugmeler">
+          <button class="dugme dugme-ana" type="button" id="yazdir">Yazdır</button>
+          <button class="dugme dugme-ikincil" type="button" id="temizle">Planı boşalt</button>
+        </div>
+      </section>
+      <section class="plan-haritasi" aria-label="Plan haritası">
+        <canvas id="plan-harita" role="img" aria-label="Seçtiğin yerlerin Rize haritasındaki konumları"></canvas>
+      </section>
+    </div>
+  </main>
+
+  <footer class="alt">
+    <div class="alt-ic">
+      <p>Rize Rehberi, RTEÜ Bilgisayar Mühendisliği CEN303 Web Mobil Programlama dersi için hazırlanmış bir öğrenci projesidir.</p>
+      <p><a href="kaynaklar.html">Kaynaklar ve fotoğraf lisansları</a></p>
+    </div>
+  </footer>
+</body>
+</html>

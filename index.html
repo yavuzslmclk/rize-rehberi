@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rize’de gezilecek yerler | Rize Rehberi</title>
+  <meta name="description" content="Türkiye haritasından başlayıp Rize’ye inen, kıyıdan Kaçkar zirvesine on dört duraklık etkileşimli gezi haritası.">
+  <meta name="theme-color" content="#00303e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/harita-verisi.js" defer></script>
+  <script src="js/harita.js" defer></script>
+  <script src="js/hikaye.js" defer></script>
+  <script src="js/hava.js" defer></script>
+  <script src="js/hava-listesi.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32">Rize Rehberi</a>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html" aria-current="page">Harita</a></li>
+          <li><a href="yerler.html">Yerler</a></li>
+          <li><a href="plan.html">Planım <span class="sayi" data-plan-sayisi hidden>0</span></a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="dolu" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="hikaye" id="hikaye" aria-label="Rize harita yolculuğu">
+      <div class="sahne">
+        <canvas id="harita" role="img" aria-label="Kabartma harita. Sayfa kaydıkça Türkiye’den Rize’ye, oradan gezilecek yerlere yaklaşır."></canvas>
+
+        <div class="altimetre" id="altimetre">
+          <p class="altimetre-okuma"><span class="gizli">Yükseklik: </span><span id="altimetre-deger">0 m</span></p>
+          <nav class="altimetre-cubuk" id="altimetre-cubuk" aria-label="Duraklar, yüksekliğe göre">
+            <span class="altimetre-ibre" id="altimetre-ibre"></span>
+          </nav>
+        </div>
+
+        <p class="harita-kaynagi">Yükseklik: Mapzen/AWS Terrain Tiles. Sınırlar: Natural Earth</p>
+      </div>
+
+      <div class="bolumler">
+        <header class="bolum acilis" id="turkiye">
+          <h1>Denizden zirveye Rize</h1>
+          <div class="acilis-metin">
+            <p>Türkiye haritasından başlıyoruz. Aşağı kaydırdıkça Rize’ye inecek, kıyıdan 3.937 metreye on dört durakta çıkacağız.</p>
+            <p class="acilis-baglantilar"><a class="dugme dugme-parlak" href="#rize-ili">Rize’ye in</a> <a class="dugme dugme-cizgili" href="yerler.html">Listeye geç</a></p>
+          </div>
+        </header>
+
+        <article class="bolum" id="rize-ili" aria-labelledby="baslik-rize">
+          <div class="kart">
+            <img src="img/yerler/rize-sehir.webp" alt="Yamaçtan Rize şehri: deniz kıyısında kırmızı çatılı evler ve arkada sisli dağlar" width="800" height="500">
+            <div class="kart-govde">
+              <h2 id="baslik-rize">Rize</h2>
+              <p>Kuzeyi Karadeniz, güneyi Kaçkar Dağları. İkisinin arası o kadar kısa ki sabah sahilde çay içip öğlen kar görebilirsin. Türkiye’nin en çok yağış alan ili burası.</p>
+              <p>Haritadaki her renk bir yükseklik:</p>
+              <ul class="renk-anahtari">
+                <li><span style="--renk:#004e64"></span>Derin deniz</li>
+                <li><span style="--renk:#00a5cf"></span>Sığ deniz</li>
+                <li><span style="--renk:#9fffcb"></span>Kıyı</li>
+                <li><span style="--renk:#25a18e"></span>Orman</li>
+                <li><span style="--renk:#7ae582"></span>Yayla</li>
+                <li><span style="--renk:#ffffff"></span>Zirve</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <div class="durum" id="hikaye-durumu" role="status" hidden></div>
+        <div id="duraklar"></div>
+
+        <article class="bolum" id="hikaye-sonu" aria-labelledby="baslik-son" hidden>
+          <div class="kart">
+            <div class="kart-govde">
+              <h2 id="baslik-son">Haritada <span id="yer-sayisi">33</span> yer var</h2>
+              <p>On dört durağı gezdin. Geri kalanların çoğu az bilinen yerler: ilçeye ve türe göre süz, beğendiklerini planına ekle.</p>
+              <div class="kart-dugmeler">
+                <a class="dugme dugme-ana" href="yerler.html">Bütün yerleri gör</a>
+                <a class="dugme dugme-ikincil" href="plan.html">Planımı aç</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="kesit" id="hava" aria-labelledby="baslik-hava">
+      <div class="kesit-giris">
+        <h2 id="baslik-hava">Aynı anda altı ayrı hava</h2>
+        <p>Rize’de hava durumuna bakarken rakıma da bakmak gerekir. Aşağıdaki dereceler şu an, her noktanın kendi yüksekliği için.</p>
+        <p class="kucuk"><span id="hava-saati"></span> Veri: <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+      </div>
+      <div>
+        <div class="durum" id="hava-durumu" role="status" hidden></div>
+        <ol class="hava-listesi" id="hava-listesi"></ol>
+      </div>
+    </section>
+
+    <section class="kesit kesit-sofra" aria-labelledby="baslik-sofra">
+      <img src="img/yerler/cay-bahcesi.webp" alt="Rize’de dik yamaca sıra sıra dikilmiş çay bahçesi" width="800" height="500" loading="lazy">
+      <div>
+        <h2 id="baslik-sofra">Yol üstünde ne yenir?</h2>
+        <dl class="sofra">
+          <div><dt>Çay</dt><dd>İlin en önemli ürünü. Bahçeler denizden başlayıp yamaçlara tırmanır.</dd></div>
+          <div><dt>Muhlama</dt><dd>Yörenin tereyağı ve peyniriyle yapılır. Rize Muhlaması 2021’de coğrafi işaret aldı.</dd></div>
+          <div><dt>Laz böreği</dt><dd>Adı börek, kendisi tatlı: yufka, tereyağı, muhallebi ve şerbet.</dd></div>
+          <div><dt>Anzer balı</dt><dd>Anzer Yaylası’nın endemik çiçeklerinden. Az üretildiği için önceden sipariş edilir.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <div class="alt-ic">
+      <p>Rize Rehberi, RTEÜ Bilgisayar Mühendisliği CEN303 Web Mobil Programlama dersi için hazırlanmış bir öğrenci projesidir.</p>
+      <p><a href="kaynaklar.html">Kaynaklar ve fotoğraf lisansları</a></p>
+    </div>
+  </footer>
+</body>
+</html>

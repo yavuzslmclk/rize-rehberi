@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yerler | Rize Rehberi</title>
+  <meta name="description" content="Rize’de gezilecek 33 yer: bilinenler ve az bilinen şelaleler, kaleler, köprüler, yaylalar. Ara, ilçeye ve türe göre süz.">
+  <meta name="theme-color" content="#00303e">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script src="js/ortak.js" defer></script>
+  <script src="js/yerler.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="ust-ic">
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="32" height="32">Rize Rehberi</a>
+      <nav class="ana-menu" id="ana-menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Harita</a></li>
+          <li><a href="yerler.html" aria-current="page">Yerler</a></li>
+          <li><a href="plan.html">Planım <span class="sayi" data-plan-sayisi hidden>0</span></a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <button class="tema-dugmesi" type="button" aria-label="Temayı değiştir">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="dolu" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      </button>
+      <button class="menu-dugmesi" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="ana-menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="icerik" class="sayfa">
+    <header class="sayfa-basi">
+      <h1>Gezilecek yerler</h1>
+      <p>Kıyıdaki kaleden zirveye kadar 33 yer. Yirmisi az bilinen yerler; istersen yalnız onları göster.</p>
+    </header>
+
+    <section aria-label="Arama ve süzme">
+      <div class="suzgec" role="search">
+        <div class="alan alan-ara">
+          <label for="arama">Ara</label>
+          <input type="search" id="arama" name="arama" placeholder="Ayder, şelale, İkizdere…" autocomplete="off">
+        </div>
+        <div class="alan">
+          <label for="ilce">İlçe</label>
+          <select id="ilce" name="ilce">
+            <option value="">Bütün ilçeler</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="siralama">Sırala</label>
+          <select id="siralama" name="siralama">
+            <option value="rakim-artan">Alçaktan yükseğe</option>
+            <option value="rakim-azalan">Yüksekten alçağa</option>
+            <option value="ad">Ada göre</option>
+          </select>
+        </div>
+        <fieldset class="turler">
+          <legend>Tür</legend>
+          <div id="tur-dugmeleri"></div>
+        </fieldset>
+        <label class="onay"><input type="checkbox" id="az-bilinen" name="az-bilinen"> Yalnız az bilinen yerler</label>
+      </div>
+      <p class="sonuc-sayisi" id="sonuc-sayisi" aria-live="polite"></p>
+    </section>
+
+    <section aria-label="Yer listesi">
+      <div class="durum" id="liste-durumu" role="status" hidden></div>
+      <div class="yer-izgarasi" id="yer-izgarasi"></div>
+    </section>
+  </main>
+
+
+  <footer class="alt">
+    <div class="alt-ic">
+      <p>Rize Rehberi, RTEÜ Bilgisayar Mühendisliği CEN303 Web Mobil Programlama dersi için hazırlanmış bir öğrenci projesidir.</p>
+      <p><a href="kaynaklar.html">Kaynaklar ve fotoğraf lisansları</a></p>
+    </div>
+  </footer>
+</body>
+</html>
