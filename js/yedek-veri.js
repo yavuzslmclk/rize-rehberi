@@ -15,6 +15,78 @@ window.YEDEK_VERI = {
   },
   "yerler": [
     {
+      "id": "cay-bardagi",
+      "ad": "Dev Çay Bardağı",
+      "ilce": "Merkez",
+      "tur": "kultur",
+      "azBilinen": false,
+      "rakim": 0,
+      "rakimYaklasik": false,
+      "enlem": 41.02878,
+      "boylam": 40.51844,
+      "durak": 2,
+      "gorusGenisligi": 0.42,
+      "ozet": "Rize sahilinde ince belli bir çay bardağı, ama yedi katlı. Akşam ışıkları yanınca kafesi parlıyor.",
+      "bilgiler": [
+        {
+          "baslik": "Yükseklik",
+          "deger": "Yaklaşık 30 m"
+        },
+        {
+          "baslik": "Kat",
+          "deger": "7"
+        },
+        {
+          "baslik": "Açılış",
+          "deger": "2022"
+        }
+      ],
+      "donem": "Tüm yıl",
+      "gorsel": "img/yerler/cay-bardagi.webp",
+      "alt": "Gece ışıklarıyla parlayan ince belli dev çay bardağı yapısı; önünde çay bahçesi, arkasında yamaçlara yayılmış Rize binaları",
+      "fotograf": {
+        "yazar": "projeyi hazırlayan tarafından sağlandı",
+        "lisans": null,
+        "lisansAdresi": null,
+        "kaynak": null
+      },
+      "kaynaklar": [
+        {
+          "ad": "Ekonomim",
+          "adres": "https://www.ekonomim.com/ekonomi/turk-cayini-sadece-urun-degil-kulturuyle-tanitiyoruz-haberi-895950"
+        },
+        {
+          "ad": "Habertürk",
+          "adres": "https://www.haberturk.com/dunyanin-en-buyuk-cay-bardagi-guinnesse-aday-3217594"
+        },
+        {
+          "ad": "CNN Türk",
+          "adres": "https://cnnturk.com/turkiye/rizeye-dev-cay-bardagi-heykeli"
+        },
+        {
+          "ad": "Ensonhaber",
+          "adres": "https://www.ensonhaber.com/yasam/rize-cay-carsisinin-insaatinda-sona-gelindi"
+        },
+        {
+          "ad": "Hürriyet",
+          "adres": "https://www.hurriyet.com.tr/ekonomi/kule-gorundu-5-ay-icinde-acilacak-41961208"
+        }
+      ],
+      "anlatim": [
+        "Rize Ticaret Borsası’nın sahildeki dolgu alanına kurduğu Çay Çarşısı’nın ortasında duruyor. İnce belli çay bardağı biçimindeki yapı 7 katlı ve yaklaşık 30 metre yüksekliğinde. İnşaatına 2020’de başlandı, çarşı 2022’de açıldı.",
+        "Dünyanın en büyük çay bardağı olarak biliniyor; bunun için Guinness Rekorlar Kitabı’na başvuruldu. İçinde 3D sinema, sanat galerileri ve çayın hikâyesini anlatan bir deneyim alanı var. Çevresindeki çarşıda çay evleri, tadım ve satış yerleri bulunuyor."
+      ],
+      "yapilacaklar": [
+        "Çarşıda farklı çayları tat",
+        "Çayı aracısız, üreticisinden al",
+        "Akşam ışıklar yanınca fotoğrafla",
+        "Yürüyerek Rize Kalesi’ne çık"
+      ],
+      "ulasim": "Şehir merkezinde, Bağdatlı Mahallesi’nde, sahil yolunun deniz tarafındaki dolgu alanında. Merkezden yürüyerek gidiliyor; Rize Kalesi kuş uçuşu bir kilometreden yakın.",
+      "ipucu": "Uçakla geliyorsan kuleye de bak: Rize-Artvin Havalimanı’nın kontrol kulesi de çay bardağı biçiminde.",
+      "gorselTuru": "fotograf"
+    },
+    {
       "id": "firtina-deresi",
       "ad": "Fırtına Deresi",
       "ilce": "Ardeşen",
@@ -193,7 +265,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": true,
       "enlem": 41.0275,
       "boylam": 40.51028,
-      "durak": 2,
+      "durak": 3,
       "gorusGenisligi": 0.5,
       "ozet": "Şehrin ve limanın üzerinden bakan surlar. Yolculuk burada, çay kokusunun içinde başlıyor.",
       "bilgiler": [
@@ -295,7 +367,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.9267,
       "boylam": 40.4639,
-      "durak": 3,
+      "durak": 4,
       "gorusGenisligi": 0.5,
       "ozet": "Kalkandere’nin saklı şelalesi. Çay bahçelerinin arasından akıyor, yanında eski bir taş köprü var.",
       "bilgiler": [
@@ -485,7 +557,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": true,
       "enlem": 40.9976,
       "boylam": 40.9753,
-      "durak": 4,
+      "durak": 5,
       "gorusGenisligi": 0.46,
       "ozet": "1696’dan beri Fırtına Deresi’nin üstünde duran tek gözlü taş kemer.",
       "bilgiler": [
@@ -595,7 +667,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.95898,
       "boylam": 40.96221,
-      "durak": 5,
+      "durak": 6,
       "gorusGenisligi": 0.46,
       "ozet": "Vadinin 100 metre üstünde, uçurumun kenarına oturtulmuş kale.",
       "bilgiler": [
@@ -717,7 +789,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": true,
       "enlem": 40.94139,
       "boylam": 40.99306,
-      "durak": 6,
+      "durak": 7,
       "gorusGenisligi": 0.42,
       "ozet": "On beş metreden düşen su, sesini görüntüsünden önce duyuruyor.",
       "bilgiler": [
@@ -881,7 +953,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.95,
       "boylam": 41.08333,
-      "durak": 7,
+      "durak": 8,
       "gorusGenisligi": 0.46,
       "ozet": "Ladin ve kayın ormanının ortasındaki en tanınmış yayla, kaplıcalarıyla birlikte.",
       "bilgiler": [
@@ -1109,7 +1181,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.6607,
       "boylam": 40.5928,
-      "durak": 8,
+      "durak": 9,
       "gorusGenisligi": 0.5,
       "ozet": "Snowboard’un Karadenizli atası burada: köylüler kuşaklardır tahtanın üstünde kayıyor.",
       "bilgiler": [
@@ -1224,7 +1296,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.96306,
       "boylam": 41.02528,
-      "durak": 9,
+      "durak": 10,
       "gorusGenisligi": 0.42,
       "ozet": "Sabah erken kalkana bulut denizi. Vadiler altta kaybolur, yalnız sırtlar kalır.",
       "bilgiler": [
@@ -1511,7 +1583,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.59112,
       "boylam": 40.51839,
-      "durak": 10,
+      "durak": 11,
       "gorusGenisligi": 0.42,
       "ozet": "Dünyaca bilinen Anzer balının geldiği çiçekli yamaçlar.",
       "bilgiler": [
@@ -1625,7 +1697,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.97361,
       "boylam": 41.11306,
-      "durak": 11,
+      "durak": 12,
       "gorusGenisligi": 0.42,
       "ozet": "Gün batımı için çıkılan yayla. Güneş, bulutların içine batıyor.",
       "bilgiler": [
@@ -1676,7 +1748,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.8607,
       "boylam": 41.0615,
-      "durak": 12,
+      "durak": 13,
       "gorusGenisligi": 0.5,
       "ozet": "Elevit’in de yukarısı. Yazın yamaçlar mor ve pembeye kesiyor.",
       "bilgiler": [
@@ -1790,7 +1862,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": true,
       "enlem": 40.9364,
       "boylam": 41.1999,
-      "durak": 13,
+      "durak": 14,
       "gorusGenisligi": 0.5,
       "ozet": "Yukarıdan bakınca kalp biçiminde bir buzul gölü, Kemerli Kaçkar’ın dibinde.",
       "bilgiler": [
@@ -1853,7 +1925,7 @@ window.YEDEK_VERI = {
       "rakimYaklasik": false,
       "enlem": 40.83556,
       "boylam": 41.16139,
-      "durak": 14,
+      "durak": 15,
       "gorusGenisligi": 0.46,
       "ozet": "Yolun sonu. Kuş uçuşu denizden yaklaşık 40 kilometre içeride, 3.937 metre yukarıda.",
       "bilgiler": [
