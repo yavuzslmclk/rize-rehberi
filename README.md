@@ -1,13 +1,13 @@
 # Rize Rehberi: Denizden zirveye Rize
 
-- **Canlı site:**  https://yavuzslmclk.github.io/rize-rehberi/
+- **Canlı site:** https://yavuzslmclk.github.io/rize-rehberi/
 - **GitHub deposu:** https://github.com/yavuzslmclk/rize-rehberi
 
 CEN303 Web Mobil Programlama, final projesi. Hazırlayan: Yavuz Selim Çolak, 231401033
 
 ## Sitenin amacı
 
-Rize’de gezilecek 33 yeri, bulundukları yüksekliğe göre tanıtan bir gezi rehberi. Yalnız turların uğradığı yerleri değil, Kalkandere’deki Çağlayan Şelalesi ya da Petran Yaylası gibi az bilinen 20 yeri de anlatır. Ana sayfa Türkiye haritasıyla açılır. Sayfa aşağı kaydıkça aynı ekrandaki harita Rize’ye yaklaşır, sonra denizdeki Kız Kalesi’nden 3.937 metredeki Kaçkar zirvesine kadar, hep biraz daha yukarı çıkarak on dört durağı gezer.
+Rize’de gezilecek 34 yeri, bulundukları yüksekliğe göre tanıtan bir gezi rehberi. Yalnız turların uğradığı yerleri değil, Kalkandere’deki Çağlayan Şelalesi ya da Petran Yaylası gibi az bilinen 20 yeri de anlatır. Ana sayfa Türkiye haritasıyla açılır. Sayfa aşağı kaydıkça aynı ekrandaki harita Rize’ye yaklaşır, sonra denizdeki Kız Kalesi’nden 3.937 metredeki Kaçkar zirvesine kadar yukarı tırmanarak on beş durağı gezer. Haritadaki bir noktaya basınca harita aradaki durakları atlayıp doğrudan oraya uçar, uzun uzun kaydırmak gerekmez.
 
 Renk paletindeki beş renk aynı zamanda haritanın yükseklik ölçeğidir: `#004E64` derin deniz, `#00A5CF` sığ deniz, `#9FFFCB` kıyı, `#25A18E` orman, `#7AE582` yayla.
 
@@ -17,8 +17,8 @@ Hiçbir çerçeve veya kütüphane kullanılmadı. Harita motoru da bu proje iç
 
 | Sayfa | İçerik |
 | --- | --- |
-| `index.html` | Kaydırmalı harita yolculuğu, altı farklı yüksekliğin anlık havası, yöresel lezzetler |
-| `yerler.html` | 33 yerin listesi; arama, tür, ilçe ve "az bilinen" süzgeci, sıralama |
+| `index.html` | Kaydırmalı harita yolculuğu (noktaya basınca doğrudan gider), altı farklı yüksekliğin anlık havası, yöresel lezzetler |
+| `yerler.html` | 34 yerin listesi; arama, tür, ilçe ve "az bilinen" süzgeci, sıralama |
 | `yer.html?yer=…` | Bir yerin ayrıntısı: anlatım, yapılacaklar, ulaşım, ipucu, anlık hava, harita, yakınındakiler |
 | `plan.html` | Plana eklenen yerler, haritadaki konumları, kişisel not, yazdırma |
 | `iletisim.html` | Doğrulamalı iletişim formu, gönderilen mesajlar |
@@ -47,9 +47,9 @@ Hiçbir çerçeve veya kütüphane kullanılmadı. Harita motoru da bu proje iç
 | --- | --- |
 | Tek harici stil dosyası | `css/style.css` |
 | Flexbox | `css/style.css`, 118. satır |
-| CSS Grid | `css/style.css`, 270. satır |
-| En az iki kırılma noktası | `css/style.css`, 365 (1100 px), 372 (899 px) ve 397. satır (640 px) |
-| Mobilde açılıp kapanan menü | `css/style.css`, 401. satır ve `js/ortak.js`, 224. satır |
+| CSS Grid | `css/style.css`, 272. satır |
+| En az iki kırılma noktası | `css/style.css`, 367 (1100 px), 374 (899 px) ve 399. satır (640 px) |
+| Mobilde açılıp kapanan menü | `css/style.css`, 403. satır ve `js/ortak.js`, 224. satır |
 | CSS değişkenleri | `css/style.css`, 41. satır; koyu tema 69. satır |
 | Geçiş ve animasyon | `css/style.css`, 133. satır (`transition`), 175. satır (`@keyframes`) |
 | :hover ve :focus | `css/style.css`, 156. satır (`:hover`), 186. satır (`:focus`), 106. satır (`:focus-visible`) |
@@ -59,10 +59,10 @@ Hiçbir çerçeve veya kütüphane kullanılmadı. Harita motoru da bu proje iç
 | Gereksinim | Nerede karşılandı |
 | --- | --- |
 | Harici .js, satır içi olay yok | `js/` klasörü; HTML içinde `onclick` benzeri nitelik yok |
-| En az 3 farklı olay | `click` (`js/ortak.js`, 151), `input` (`js/yerler.js`, 85), `change` (`js/yerler.js`, 86), `submit` (`js/iletisim.js`, 84), `scroll` (`js/hikaye.js`, 179), `keydown` (`js/ortak.js`, 240) |
-| createElement ile dinamik öğeler | Yardımcı: `js/ortak.js`, 30. satır; kullanım: `js/ortak.js`, 206. satır, `js/hikaye.js`, 29. satır |
+| En az 3 farklı olay | `click` (`js/ortak.js`, 151), `input` (`js/yerler.js`, 85), `change` (`js/yerler.js`, 86), `submit` (`js/iletisim.js`, 84), `scroll` (`js/hikaye.js`, 198), `pointermove` (`js/harita.js`, 220), `keydown` (`js/ortak.js`, 240) |
+| createElement ile dinamik öğeler | Yardımcı: `js/ortak.js`, 30. satır; kullanım: `js/ortak.js`, 206. satır, `js/hikaye.js`, 32. satır |
 | Arama ve filtreleme | `js/yerler.js`, 28. satır (arama, tür, ilçe ve "az bilinen" süzgeci); sıralama 15. satır |
-| classList ile görünüm değiştirme | `js/ortak.js`, 230. satır; `js/hikaye.js`, 151. satır |
+| classList ile görünüm değiştirme | `js/ortak.js`, 230. satır; `js/hikaye.js`, 174. satır |
 
 ### JavaScript: veri
 
@@ -70,7 +70,7 @@ Hiçbir çerçeve veya kütüphane kullanılmadı. Harita motoru da bu proje iç
 | --- | --- |
 | fetch ve async/await | `js/ortak.js`, 119. satır (`data.json`) ve `js/hava.js`, 19. satır (Open-Meteo) |
 | Yükleniyor ve hata durumları | `js/ortak.js`, 142. satır; hata kutusunda "Yeniden dene" düğmesi var |
-| localStorage | Plan: `js/ortak.js`, 158. satır; tema: `js/tema.js`; not: `js/plan.js`, 70. satır; form taslağı: `js/iletisim.js`, 77. satır |
+| localStorage | Plan: `js/ortak.js`, 158. satır; tema: `js/tema.js`; not: `js/plan.js`, 71. satır; form taslağı: `js/iletisim.js`, 77. satır |
 
 ### JavaScript: form
 
@@ -100,10 +100,10 @@ Hiçbir çerçeve veya kütüphane kullanılmadı. Harita motoru da bu proje iç
 ## Harita nasıl çalışıyor?
 
 1. **İzdüşüm:** Enlem ve boylam, Web Mercator formülüyle 0-1 arası dünya koordinatına çevrilir (`js/harita.js`, 12. satır).
-2. **Kamera:** Ekranın ortasındaki dünya noktası ve ölçekten oluşur. `kutuyaSigdir`, verilen bölgeyi kartın kaplamadığı boş alana oturtur (`js/harita.js`, 145. satır).
-3. **Kaydırma:** Her karede ekranın ortasının hangi iki bölüm arasında kaldığı bulunur; 2,4 gibi bir sayı "2. bölümle 3. bölüm arasının %40’ı" demektir (`js/hikaye.js`, 112. satır).
-4. **Uçuş:** Ara kamera, önce uzaklaşıp sonra yaklaşan van Wijk ve Nuij eğrisiyle hesaplanır (`js/harita.js`, 72. satır).
-5. **Çizim:** Kabartma görüntüleri, göller, odak dışını karartan katman, sınırlar, adlar ve işaretler `<canvas>` üzerine sırayla çizilir (`js/harita.js`, 183. satır).
+2. **Kamera:** Ekranın ortasındaki dünya noktası ve ölçekten oluşur. `kutuyaSigdir`, verilen bölgeyi kartın kaplamadığı boş alana oturtur (`js/harita.js`, 153. satır).
+3. **Kaydırma:** Her karede ekranın ortasının hangi iki bölüm arasında kaldığı bulunur; 2,4 gibi bir sayı "2. bölümle 3. bölüm arasının %40’ı" demektir (`js/hikaye.js`, 116. satır).
+4. **Uçuş:** Ara kamera, önce uzaklaşıp sonra yaklaşan van Wijk ve Nuij eğrisiyle hesaplanır (`js/harita.js`, 76. satır).
+5. **Çizim:** Kabartma görüntüleri, göller, odak dışını karartan katman, sınırlar, adlar ve işaretler `<canvas>` üzerine sırayla çizilir (`js/harita.js`, 243. satır).
 
 Hareketi azaltmayı seçmiş kullanıcılarda (`prefers-reduced-motion`) kamera uçmaz, doğrudan durağa geçer.
 
@@ -113,7 +113,7 @@ Hareketi azaltmayı seçmiş kullanıcılarda (`prefers-reduced-motion`) kamera 
 - **`data/data.json`:** yerlerin metinleri, koordinatları, yükseklikleri ve fotoğraf künyeleri. Bilgiler başta Vikipedi olmak üzere `kaynaklar.html` sayfasındaki kaynaklardan derlendi.
 - **Kabartma görüntüleri (`img/harita/`):** [AWS Open Data Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) yükseklik verisi, sitenin paletiyle renklendirilip gölgelendirilerek üretildi.
 - **Sınırlar ve göller:** [Natural Earth](https://www.naturalearthdata.com/), kamu malı.
-- **Fotoğraflar:** Wikimedia Commons. Yazar ve lisanslar `kaynaklar.html` sayfasında ve her yerin ayrıntı sayfasında yazar. Çağlayan Şelalesi’nin fotoğrafını ben sağladım. Açık lisanslı fotoğrafı bulunamayan Kıble Dağı için sitenin kendi haritası kullanıldı.
+- **Fotoğraflar:** Wikimedia Commons. Yazar ve lisanslar `kaynaklar.html` sayfasında ve her yerin ayrıntı sayfasında yazar. Çağlayan Şelalesi’nin ve Dev Çay Bardağı’nın fotoğraflarını ben sağladım. Açık lisanslı fotoğrafı bulunamayan Kıble Dağı için sitenin kendi haritası kullanıldı.
 - **Koordinatlar:** Vikipedi ve [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları (ODbL).
 - **Yazı tipi:** Google Fonts’taki Sofia Sans ailesi, `fonts/` klasöründen yüklenir (SIL OFL 1.1).
 
@@ -121,7 +121,7 @@ Hareketi azaltmayı seçmiş kullanıcılarda (`prefers-reduced-motion`) kamera 
 
 Bu projede yapay zekâ aracı olarak **Claude (Anthropic)** kullanıldı.
 
-- **Bana ait olanlar:** konu seçimi, "Türkiye haritasından başlayıp kaydırdıkça Rize’ye ve gezilecek yerlere inme" fikri, renk paleti, Kalkandere’deki Çağlayan Şelalesi’ni ve az bilinen yerleri ekleme kararı, Çağlayan Şelalesi fotoğrafı.
+- **Bana ait olanlar:** konu seçimi, "Türkiye haritasından başlayıp kaydırdıkça Rize’ye ve gezilecek yerlere inme" fikri, renk paleti, Kalkandere’deki Çağlayan Şelalesi’ni ve az bilinen yerleri ekleme kararı, Dev Çay Bardağı’nı ekleme ve haritadaki noktaya basınca doğrudan gitme isteği, Çağlayan Şelalesi ve Dev Çay Bardağı fotoğrafları.
 - **Claude ile üretilenler:** HTML, CSS ve JavaScript kodu, sayfa tasarımı, yer metinlerinin derlenip yazılması, harita görüntülerinin hazırlanması, öbür fotoğrafların seçilmesi, testler ve bu README.
 - **Esin kaynağı:** Kaydırdıkça ilerleyen harita fikri için [digidem/maplibre-storymap](https://github.com/digidem/maplibre-storymap) projesi incelendi. Kütüphane yasak olduğu için bu projenin kodu ve MapLibre kullanılmadı.
 - **Tasarım kontrol listesi:** Erişilebilirlik ve arayüz kontrolleri için "ui-ux-pro-max" adlı açık kaynak yönerge dosyasından yararlanıldı.
