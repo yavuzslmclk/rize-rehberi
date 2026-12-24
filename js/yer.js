@@ -73,6 +73,10 @@ function haritayiKur(yer, yerler) {
   };
   new ResizeObserver(odakla).observe(harita.tuval);
   odakla();
+  /* Haritadaki başka bir yere basınca onun sayfası açılır. */
+  harita.tiklamayiDinle((secilen) => {
+    if (secilen.id !== yer.id) location.href = yerAdresi(secilen);
+  });
 }
 
 function yakindakileriDoldur(yer, yerler, turler) {

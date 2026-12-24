@@ -49,6 +49,10 @@ const ADLAR = [
 ];
 
 const RIZE = { enlem: 41.025, boylam: 40.52 };
+/* Türkiye görünümündeki Rize işaretine basılınca dönen hedef. */
+const RIZE_HEDEFI = { id: 'rize', ad: 'Rize' };
+/* İşarete bu kadar piksel yakın basmak yeter; parmakla da tutturulabilsin diye işaretten geniş. */
+const DOKUNMA_PAYI = 20;
 /* Yol çizimlerinde sayılar büyüsün diye başlangıç noktası Rize'ye taşınır (ondalık hassasiyeti için). */
 const YOL_OLCEGI = 10000;
 const YOL_X = dunyaX(RIZE.boylam);
@@ -109,6 +113,10 @@ class Harita {
     this.etkinlik = 0; /* etkin işaretin belirginliği, 0-1 */
     this.adliIsaretler = false; /* true ise bütün işaretlerin adı yazılır */
     this.etiketSagPayi = 12; /* etiketin sağ kenara en az uzaklığı, piksel */
+    this.uzerindekiKimlik = null; /* farenin üstünde durduğu işaret */
+    this.ulkeGorunumu = 0; /* son karede Türkiye katmanının belirginliği, 0-1 */
+    this.isaretGorunumu = 0; /* son karede yer işaretlerinin belirginliği, 0-1 */
+    this.etiketKutulari = []; /* son karede yazılan adlar: { yer, kutu: [sol, üst, sağ, alt] } */
     this.cizimBekliyor = false;
 
     this.yollar = {
@@ -167,7 +175,59 @@ class Harita {
   }
 
   kamerayiAyarla(kamera) {
+    const { x, y, olcek } = this.kamera;
+    /* Harita kayarsa işaret farenin altından çıkar. */
+    if (this.uzerindekiKimlik && (kamera.x !== x || kamera.y !== y || kamera.olcek !== olcek)) this.uzerindekiniAyarla(null);
     this.kamera = kamera;
+    this.cizimIste();
+  }
+
+  /* Ekrandaki (x, y) noktasında bir işaret ya da ad varsa o yeri verir, yoksa null. */
+  noktadakiYer(x, y) {
+    if (this.ulkeGorunumu > 0.5) {
+      const [rizeX, rizeY] = this.ekranaCevir(RIZE.boylam, RIZE.enlem);
+      const adinUstunde = Math.abs(x - rizeX) < 45 && y > rizeY - 54 && y < rizeY;
+      if (Math.hypot(x - rizeX, y - rizeY) < DOKUNMA_PAYI + 6 || adinUstunde) return RIZE_HEDEFI;
+    }
+    if (this.isaretGorunumu < 0.5) return null;
+
+    let enYakin = null;
+    let enAzUzaklik = DOKUNMA_PAYI;
+    for (const yer of this.yerler) {
+      const [isaretX, isaretY] = this.ekranaCevir(yer.boylam, yer.enlem);
+      const uzaklik = Math.hypot(x - isaretX, y - isaretY);
+      if (uzaklik < enAzUzaklik) {
+        enYakin = yer;
+        enAzUzaklik = uzaklik;
+      }
+    }
+    if (enYakin) return enYakin;
+    const ad = this.etiketKutulari.find(({ kutu: [sol, ust, sag, alt] }) => x >= sol && x <= sag && y >= ust && y <= alt);
+    return ad ? ad.yer : null;
+  }
+
+  /* İşarete ya da adına basılınca secilince(yer) çağrılır. Fare bir işaretin üstüne gelince
+     imleç el olur ve adı yazılır. */
+  tiklamayiDinle(secilince) {
+    const tuvaldekiYer = (olay) => {
+      const kutu = this.tuval.getBoundingClientRect();
+      return this.noktadakiYer(olay.clientX - kutu.left, olay.clientY - kutu.top);
+    };
+    this.tuval.addEventListener('click', (olay) => {
+      const yer = tuvaldekiYer(olay);
+      if (yer) secilince(yer);
+    });
+    this.tuval.addEventListener('pointermove', (olay) => {
+      if (olay.pointerType === 'mouse') this.uzerindekiniAyarla(tuvaldekiYer(olay));
+    });
+    this.tuval.addEventListener('pointerleave', () => this.uzerindekiniAyarla(null));
+  }
+
+  uzerindekiniAyarla(yer) {
+    this.tuval.classList.toggle('tiklanir', Boolean(yer));
+    const kimlik = yer ? yer.id : null;
+    if (kimlik === this.uzerindekiKimlik) return;
+    this.uzerindekiKimlik = kimlik;
     this.cizimIste();
   }
 
@@ -184,6 +244,7 @@ class Harita {
     const c = this.cizer;
     const aciklik = (this.en / this.kamera.olcek) * 360; /* ekranda görünen boylam aralığı, derece */
     const koyuTema = document.documentElement.dataset.tema === 'koyu';
+    this.etiketKutulari = [];
 
     c.setTransform(this.yogunluk, 0, 0, this.yogunluk, 0, 0);
     c.fillStyle = '#014357';
@@ -202,6 +263,8 @@ class Harita {
     const ulkeGorunumu = yumusakGecis(5, 13, aciklik);
     const ilGorunumu = 1 - yumusakGecis(2.6, 7, aciklik);
     const yakinlik = 1 - yumusakGecis(0.8, 1.7, aciklik);
+    this.ulkeGorunumu = ulkeGorunumu;
+    this.isaretGorunumu = ilGorunumu;
 
     c.save();
     const piksel = yolDonusumu();
@@ -325,11 +388,14 @@ class Harita {
   }
 
   isaretleriCiz(c, saydamlik) {
-    const sirali = [...this.yerler].sort((a) => (a.id === this.etkinKimlik ? 1 : -1));
+    /* Etkin ve farenin altındaki işaret en son çizilir, ötekilerin üstünde kalsın. */
+    const onem = (yer) => (yer.id === this.etkinKimlik ? 2 : yer.id === this.uzerindekiKimlik ? 1 : 0);
+    const sirali = [...this.yerler].sort((a, b) => onem(a) - onem(b));
     for (const yer of sirali) {
       const [x, y] = this.ekranaCevir(yer.boylam, yer.enlem);
       if (x < -60 || y < -60 || x > this.en + 60 || y > this.boy + 60) continue;
       const vurgu = yer.id === this.etkinKimlik ? this.etkinlik : 0;
+      const ustunde = yer.id === this.uzerindekiKimlik;
       c.globalAlpha = saydamlik;
       if (vurgu > 0) {
         c.strokeStyle = '#ffffff';
@@ -341,7 +407,7 @@ class Harita {
         c.globalAlpha = saydamlik;
       }
       c.beginPath();
-      c.arc(x, y, 6 + 4 * vurgu, 0, Math.PI * 2);
+      c.arc(x, y, 6 + 4 * vurgu + (ustunde ? 2 : 0), 0, Math.PI * 2);
       c.fillStyle = '#004e64';
       c.fill();
       c.lineWidth = 2.5;
@@ -357,17 +423,38 @@ class Harita {
         if (x + 30 + yaziEni < this.en - this.etiketSagPayi) {
           c.textAlign = 'left';
           this.yaziYaz(c, yer.ad, x + 30, y);
+          this.etiketKutusuEkle(yer, x + 30, y - 17, x + 30 + yaziEni, y + 17);
         } else if (x - 30 - yaziEni > 8) {
           c.textAlign = 'right';
           this.yaziYaz(c, yer.ad, x - 30, y);
+          this.etiketKutusuEkle(yer, x - 30 - yaziEni, y - 17, x - 30, y + 17);
         } else {
           c.textAlign = 'center';
           this.yaziYaz(c, yer.ad, x, y - 40);
+          this.etiketKutusuEkle(yer, x - yaziEni / 2, y - 57, x + yaziEni / 2, y - 23);
         }
+      } else if (!this.adliIsaretler && ustunde) {
+        this.fareninAdiniYaz(c, yer, x, y);
       }
     }
     if (this.adliIsaretler) this.butunAdlariYaz(c, saydamlik);
     c.globalAlpha = 1;
+  }
+
+  etiketKutusuEkle(yer, sol, ust, sag, alt) {
+    this.etiketKutulari.push({ yer, kutu: [sol, ust, sag, alt] });
+  }
+
+  /* Farenin üstünde durduğu işaretin adı: sağına, sığmazsa soluna. */
+  fareninAdiniYaz(c, yer, x, y) {
+    c.font = '700 17px "Sofia Sans", sans-serif';
+    c.textBaseline = 'middle';
+    const yaziEni = c.measureText(yer.ad).width;
+    const sagda = x + 16 + yaziEni < this.en - this.etiketSagPayi;
+    c.textAlign = sagda ? 'left' : 'right';
+    this.yaziYaz(c, yer.ad, sagda ? x + 16 : x - 16, y);
+    const sol = sagda ? x + 16 : x - 16 - yaziEni;
+    this.etiketKutusuEkle(yer, sol, y - 11, sol + yaziEni, y + 11);
   }
 
   /* Bütün yerlerin adını, birbirinin ve işaretlerin üstüne binmeden yazar.
@@ -390,6 +477,7 @@ class Harita {
       });
       if (!yeri) continue;
       dolu.push([yeri[0] - 2, yeri[1] - 8, yeri[0] + en + 2, yeri[1] + 8]);
+      this.etiketKutusuEkle(yer, yeri[0] - 2, yeri[1] - 9, yeri[0] + en + 2, yeri[1] + 9);
       this.yaziYaz(c, yer.ad, yeri[0], yeri[1]);
     }
     c.globalAlpha = 1;

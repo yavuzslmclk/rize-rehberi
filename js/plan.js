@@ -57,6 +57,7 @@ function planiCiz() {
   if (!planHaritasi) {
     planHaritasi = new Harita(document.getElementById('plan-harita'));
     planHaritasi.adliIsaretler = true;
+    planHaritasi.tiklamayiDinle((yer) => { location.href = yerAdresi(yer); });
     new ResizeObserver(() => haritayiSigdir(planHaritasi.yerler)).observe(planHaritasi.tuval);
   }
   haritayiSigdir(secilenler);

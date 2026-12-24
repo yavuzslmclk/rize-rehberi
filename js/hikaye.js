@@ -5,6 +5,7 @@
 const TURKIYE_KUTUSU = [25.6, 35.7, 44.9, 42.2]; /* batı, güney, doğu, kuzey */
 const RIZE_KUTUSU = [40.3, 40.5, 41.42, 41.36];
 const EN_YUKSEK = 3937;
+const KISA_YOL_SURESI = 1600; /* haritadan bir durağa doğrudan uçuşun süresi, ms */
 
 const hikayeBolumu = document.getElementById('hikaye');
 const duraklarKutusu = document.getElementById('duraklar');
@@ -23,6 +24,8 @@ let konum = 0; /* ekranda gösterilen bölüm konumu, ör. 2.4 = 2 ile 3 arasın
 let hedefKonum = 0;
 let oncekiZaman = 0;
 let kareBekliyor = false;
+let gosterilenMetre = 0;
+let kisaYol = null; /* haritadan seçilen durağa doğrudan uçuş: { ucus, baslangic, hedef, oncekiMetre } */
 
 /* ---------- Durak kartları ---------- */
 
@@ -93,6 +96,7 @@ function acilisAlani() {
 }
 
 function kameralariHesapla() {
+  kisaYol = null;
   harita.boyutlandir();
   harita.etiketSagPayi = genisEkranMi() ? 130 : 52; /* yükseklik göstergesinin altında kalmasın */
   const alan = bosAlan();
@@ -133,19 +137,38 @@ function duraklamaliOran(oran) {
   return yumusakGecis(0.12, 0.86, oran);
 }
 
-function sahneyiCiz() {
-  if (!ucuslar.length) return;
-  const i = Math.min(Math.floor(konum), bolumler.length - 1);
+/* Bir konumun hangi iki bölüm arasında olduğu ve o andaki kamera. */
+function konumuCoz(k) {
+  const i = Math.min(Math.floor(k), bolumler.length - 1);
   const sonraki = Math.min(i + 1, bolumler.length - 1);
-  const oran = i === sonraki ? 0 : duraklamaliOran(konum - i);
+  const oran = i === sonraki ? 0 : duraklamaliOran(k - i);
+  const kamera = i === sonraki ? bolumler[i].kamera : ucuslar[i](oran);
+  return { i, sonraki, oran, kamera };
+}
+
+function sahneyiCiz(zaman = performance.now()) {
+  if (!ucuslar.length) return;
+  const { i, sonraki, oran, kamera } = konumuCoz(konum);
 
   const yakin = bolumler[oran < 0.5 ? i : sonraki];
   harita.etkinKimlik = yakin.yer ? yakin.yer.id : null;
   harita.etkinlik = Math.abs(oran - 0.5) * 2;
   harita.adliIsaretler = yakin.tur === 'rize' && yakin.son === true;
-  harita.kamerayiAyarla(i === sonraki ? bolumler[i].kamera : ucuslar[i](oran));
+  let metre = bolumler[i].rakim + (bolumler[sonraki].rakim - bolumler[i].rakim) * oran;
 
-  const metre = bolumler[i].rakim + (bolumler[sonraki].rakim - bolumler[i].rakim) * oran;
+  if (kisaYol) {
+    /* Aradaki durakları gezmeden, eski kameradan hedefe tek uçuş. */
+    const t = sinirla((zaman - kisaYol.baslangic) / KISA_YOL_SURESI, 0, 1);
+    const ilerleme = yumusakGecis(0, 1, t);
+    harita.kamerayiAyarla(kisaYol.ucus(ilerleme));
+    harita.etkinlik *= yumusakGecis(0.7, 1, t);
+    metre = kisaYol.oncekiMetre + (metre - kisaYol.oncekiMetre) * ilerleme;
+    if (t === 1) kisaYol = null;
+  } else {
+    harita.kamerayiAyarla(kamera);
+  }
+
+  gosterilenMetre = metre;
   altimetreDeger.textContent = `${sayiYaz(metre)} m`;
   altimetreIbre.style.bottom = cubukKonumu(metre);
   altimetre.classList.toggle('gorunur', konum > 0.7 && konum < bolumler.length - 1.3);
@@ -159,15 +182,11 @@ function kare(zaman) {
   const gecen = sinirla(zaman - oncekiZaman, 0, 60);
   oncekiZaman = zaman;
   const fark = hedefKonum - konum;
-  if (azHareket.matches || Math.abs(fark) < 0.0004) {
-    konum = hedefKonum;
-    sahneyiCiz();
-    return;
-  }
   /* Üstel yumuşatma: ekran yenileme hızından bağımsız, fare tekerleği adımlarını gizler. */
-  konum += fark * (1 - Math.exp(-gecen / 110));
-  sahneyiCiz();
-  kareIste();
+  if (azHareket.matches || Math.abs(fark) < 0.0004) konum = hedefKonum;
+  else konum += fark * (1 - Math.exp(-gecen / 110));
+  sahneyiCiz(zaman);
+  if (kisaYol || konum !== hedefKonum) kareIste();
 }
 
 function kareIste() {
@@ -178,9 +197,47 @@ function kareIste() {
 
 window.addEventListener('scroll', () => {
   kaydirmayiOku();
+  /* Uçuş sürerken kullanıcı kendisi kaydırırsa uçuş bırakılır. */
+  if (kisaYol && Math.abs(hedefKonum - kisaYol.hedef) > 0.02) kisaYol = null;
   if (!kareBekliyor) oncekiZaman = performance.now();
   kareIste();
 }, { passive: true });
+
+/* ---------- Haritadan ya da göstergeden durağa atlama ---------- */
+
+/* Sayfayı bölüme hemen kaydırır; harita da aradaki durakları gezmeden oraya uçar. */
+function bolumeGit(bolum) {
+  const baslangicKamerasi = { ...harita.kamera };
+  const oncekiMetre = gosterilenMetre;
+  bolum.scrollIntoView({ behavior: 'instant' });
+  history.replaceState(null, '', `#${bolum.id}`);
+  kaydirmayiOku();
+  konum = hedefKonum;
+  if (!azHareket.matches) {
+    const hedefKamerasi = konumuCoz(konum).kamera;
+    kisaYol = { ucus: ucusYap(baslangicKamerasi, hedefKamerasi, harita.en), baslangic: performance.now(), hedef: hedefKonum, oncekiMetre };
+  }
+  kareIste();
+}
+
+harita.tiklamayiDinle((yer) => {
+  const bolum = document.getElementById(yer.id === 'rize' ? 'rize-ili' : `durak-${yer.id}`);
+  /* Durak olmayan yerin kendi sayfası açılır. */
+  if (bolum) bolumeGit(bolum);
+  else location.href = yerAdresi(yer);
+});
+
+/* "Rize’ye in" ve yükseklik göstergesindeki durak bağlantıları da uzun kaydırma yerine doğrudan gider. */
+hikayeBolumu.addEventListener('click', (olay) => {
+  const baglanti = olay.target.closest('a[href^="#"]');
+  const bolum = baglanti && document.getElementById(baglanti.getAttribute('href').slice(1));
+  if (!bolum || !bolum.classList.contains('bolum')) return;
+  olay.preventDefault();
+  bolumeGit(bolum);
+  /* Klavyeyle gelen, sonraki Tab'da bölümün içinden devam etsin. */
+  bolum.tabIndex = -1;
+  bolum.focus({ preventScroll: true });
+});
 
 /* Mobil tarayıcıda adres çubuğu gizlenince yalnız yükseklik değişir; harita o zaman yeniden ölçülmez. */
 let sonEn = 0;
